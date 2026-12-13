@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>İzmir Doğa Haritası · FRC 9021</title>
+  <meta name="description" content="İzmir'in canlılarını keşfet: bugün ne görebilirsin, nerede görebilirsin; kendi gözlemini ekle. FRC Takımı #9021'in Impact projesi." />
+  <script>
+    // Dil, sayfa çizilmeden seçilsin
+    (function () {
+      var d = document.documentElement, l = localStorage.getItem('lang');
+      if (!l) l = /^tr/i.test(navigator.language || 'tr') ? 'tr' : 'en';
+      d.lang = l;
+      if (l === 'en') d.classList.add('i18n-pending');
+    })();
+  </script>
+  <meta name="theme-color" content="#2c5a37" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 26C6 13 14 5 27 5c0 13-8 21-21 21z' fill='%234f8a3c'/%3E%3Cpath d='M6 26L20 12' stroke='%23f5f1e6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.inaturalist.org" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..700,100&family=Figtree:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<a class="skip" href="#tab-body">İçeriğe geç</a>
+<div id="app">
+  <aside id="panel" aria-label="Kontrol paneli">
+    <header class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <path class="bm-leaf" d="M8 33C8 17 18 7 34 7c0 16-10 26-26 26z" />
+        <path class="bm-vein" d="M8 33L25 16M15 26l-1-6M20 21l5 1" />
+      </svg>
+      <div class="brand-text">
+        <h1>İzmir Doğa Haritası</h1>
+        <p>
+          <a class="team-badge" href="https://www.thebluealliance.com/team/9021" target="_blank" rel="noopener" aria-label="FRC Takımı #9021'in The Blue Alliance sayfası (yeni sekmede)">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.2 1.6 2-.3.5 1.9 1.9.6-.3 2L14.8 8l-1.5 1.2.3 2-1.9.6-.5 1.9-2-.3L8 14.5l-1.2-1.6-2 .3-.5-1.9-1.9-.6.3-2L1.2 8l1.5-1.2-.3-2 1.9-.6.5-1.9 2 .3z"/><circle cx="8" cy="8" r="2.4"/></svg>
+            <span>FRC</span><b>#9021</b>
+          </a>
+          <span class="tagline">Kentin canlılarını birlikte haritalıyoruz</span>
+        </p>
+      </div>
+      <div class="brand-tools" role="group" aria-label="Ayarlar">
+        <button class="icon-btn lang-btn" id="lang-btn" type="button" lang="en" aria-label="Switch to English" title="English">EN</button>
+        <button class="icon-btn help-btn" id="help-btn" type="button" aria-label="Nasıl kullanılır?" title="Nasıl kullanılır?">?</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Bölümler">
+      <button role="tab" id="tabbtn-today" aria-controls="tab-today" aria-selected="true" data-tab="today" class="on">Bugün</button>
+      <button role="tab" id="tabbtn-explore" aria-controls="tab-explore" aria-selected="false" tabindex="-1" data-tab="explore">Keşfet</button>
+      <button role="tab" id="tabbtn-districts" aria-controls="tab-districts" aria-selected="false" tabindex="-1" data-tab="districts">İlçeler</button>
+      <button role="tab" id="tabbtn-contribute" aria-controls="tab-contribute" aria-selected="false" tabindex="-1" data-tab="contribute" class="tab-cta">Ekle</button>
+      <button role="tab" id="tabbtn-quiz" aria-controls="tab-quiz" aria-selected="false" tabindex="-1" data-tab="quiz">Quiz</button>
+      <button role="tab" id="tabbtn-impact" aria-controls="tab-impact" aria-selected="false" tabindex="-1" data-tab="impact">Etki</button>
+      <span class="tab-ink" aria-hidden="true"></span>
+    </nav>
+
+    <div class="tab-body" id="tab-body" tabindex="-1">
+      <section class="tab-pane on" id="tab-today" role="tabpanel" aria-labelledby="tabbtn-today">
+        <div class="today-hero">
+          <div class="today-date" id="today-date"></div>
+          <h2 class="display" id="today-title">İzmir'de bugün neler var?</h2>
+          <p id="today-lede" class="lede">Mevsimin canlıları yükleniyor…</p>
+          <div class="pulse-row" id="today-pulse"></div>
+          <button class="btn btn-soft" id="near-me" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3"/><path d="M10 1v3M10 16v3M1 10h3M16 10h3"/><circle cx="10" cy="10" r="6.5" fill="none"/></svg>
+            <span>Yakınımda ne var?</span>
+          </button>
+          <div id="near-note" class="note" role="status" aria-live="polite"></div>
+        </div>
+
+        <h3 class="sec-title" id="season-h">Bu mevsim sık görülenler</h3>
+        <div class="chips" id="season-groups" role="group" aria-labelledby="season-h"></div>
+        <div class="species-grid" id="season-list" aria-live="polite"></div>
+        <button class="btn btn-ghost wide" id="season-more" type="button" hidden>Daha fazla göster</button>
+
+        <h3 class="sec-title">Doğa noktaları <span class="muted">bu ay gözlenen tür sayısı</span></h3>
+        <div id="spots"></div>
+
+        <h3 class="sec-title">Son 7 gün</h3>
+        <div class="strip" id="recent-strip"></div>
+      </section>
+      <section class="tab-pane" id="tab-explore" role="tabpanel" aria-labelledby="tabbtn-explore" hidden>
+        <p class="lede tight">Haritada neyi görmek istediğini seç.</p>
+        <div class="field">
+          <span id="group-h">Canlı grubu</span>
+          <div class="chips" id="group-chips" role="group" aria-labelledby="group-h"></div>
+        </div>
+        <label class="field" for="taxon">
+          <span>Belirli bir tür</span>
+          <div class="ac">
+            <input type="search" id="taxon" placeholder="flamingo, zeytin, kaplumbağa…" autocomplete="off"
+              role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="taxon-suggest" />
+            <ul id="taxon-suggest" class="ac-list" role="listbox" aria-label="Tür önerileri"></ul>
+          </div>
+        </label>
+        <div id="filter-chips" class="chips"></div>
+
+        <details class="more">
+          <summary>Daha fazla filtre</summary>
+          <div class="row">
+            <label class="field"><span>Başlangıç tarihi</span><input type="date" id="d1" /></label>
+            <label class="field"><span>Bitiş tarihi</span><input type="date" id="d2" /></label>
+          </div>
+          <label class="check"><input type="checkbox" id="research" /> <span>Sadece uzmanlarca doğrulanmış kayıtlar</span></label>
+          <label class="field"><span>Haritada en fazla kaç kayıt? (kaynak başına)</span>
+            <select id="limit"><option>200</option><option selected>600</option><option>1000</option><option>2000</option></select>
+          </label>
+        </details>
+        <button id="load" class="btn btn-primary wide" type="button">Haritayı güncelle</button>
+        <div id="status" class="note" role="status" aria-live="polite"></div>
+
+        <h3 class="sec-title" id="view-h">Görünüm</h3>
+        <div class="seg" id="view" role="group" aria-labelledby="view-h">
+          <button type="button" data-v="cluster" class="on" aria-pressed="true">Gruplu</button>
+          <button type="button" data-v="points" aria-pressed="false">Tek tek</button>
+          <button type="button" data-v="heat" aria-pressed="false">Yoğunluk</button>
+        </div>
+
+        <h3 class="sec-title">Haritadakilerin özeti</h3>
+        <div class="stats" id="stats"></div>
+        <div class="chips small" id="groups"></div>
+
+        <h3 class="sec-title">En çok görülen türler</h3>
+        <ol class="top-list" id="top"></ol>
+
+        <details class="more">
+          <summary>Veriyi indir</summary>
+          <div class="row">
+            <button class="btn btn-ghost" id="exp-geojson" type="button">GeoJSON</button>
+            <button class="btn btn-ghost" id="exp-csv" type="button">CSV (Excel)</button>
+          </div>
+        </details>
+      </section>
+      <section class="tab-pane" id="tab-districts" role="tabpanel" aria-labelledby="tabbtn-districts" hidden>
+        <p class="lede tight">İlçelere dokunarak karşılaştır; haritadaki renkler seçtiğin ölçüte göre değişir.</p>
+        <label class="field"><span>Neye göre sıralansın?</span>
+          <select id="dist-metric">
+            <option value="obs">Gözlem sayısı</option>
+            <option value="species">Tür sayısı</option>
+            <option value="density">Yoğunluk (gözlem / km²)</option>
+            <option value="community">Topluluk gözlemi</option>
+          </select>
+        </label>
+        <div class="seg" id="dist-mode" role="group" aria-label="Sayım kaynağı">
+          <button type="button" data-m="loaded" class="on" aria-pressed="true">Haritadakiler</button>
+          <button type="button" data-m="full" aria-pressed="false">Tüm kayıtlar</button>
+        </div>
+        <div id="dist-note" class="note" role="status" aria-live="polite"></div>
+        <div id="dist-detail" aria-live="polite"></div>
+        <table id="dist-table">
+          <caption class="sr-only">İlçelere göre gözlem ve tür sayıları</caption>
+          <thead><tr><th scope="col"><span class="sr-only">Sıra</span></th><th scope="col">İlçe</th><th scope="col" data-k="obs">Gözlem</th><th scope="col" data-k="species">Tür</th><th scope="col" data-k="density">/km²</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <label class="check"><input type="checkbox" id="dist-show" checked /> <span>İlçe renklerini haritada göster</span></label>
+        <button class="btn btn-ghost wide" id="exp-dist" type="button">İlçe tablosunu indir (CSV)</button>
+        <p class="fine">Sınırlar iNaturalist ve GADM'deki 28 ilçeli bölünmeye göredir; Bayraklı Karşıyaka'nın, Karabağlar Konak'ın içinde sayılır.</p>
+      </section>
+      <section class="tab-pane" id="tab-contribute" role="tabpanel" aria-labelledby="tabbtn-contribute" hidden>
+        <div class="intro-card">
+          <h2 class="display">Bir canlı mı gördün?</h2>
+          <p>Üç kısa adım. Tür adını bilmiyorsan sorun değil; fotoğraf yeter.</p>
+        </div>
+        <form id="contrib-form" novalidate>
+          <fieldset class="step">
+            <legend><b>1</b> Fotoğraf ya da tür adı</legend>
+            <label class="photo-drop" id="photo-drop">
+              <input type="file" id="c-photo" accept="image/*" capture="environment" />
+              <img id="c-preview" alt="" hidden />
+              <span class="pd-empty" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>
+              </span>
+              <span class="pd-label" id="photo-label">Fotoğraf ekle</span>
+            </label>
+            <label class="field" for="c-taxon"><span>Ne gördün? (isteğe bağlı)</span>
+              <div class="ac">
+                <input type="text" id="c-taxon" placeholder="Yazmaya başla: martı, kirpi…" autocomplete="off"
+                  role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="c-suggest" />
+                <ul id="c-suggest" class="ac-list" role="listbox" aria-label="Tür önerileri"></ul>
+              </div>
+            </label>
+            <div class="field"><span id="c-groups-h">Hangi gruba giriyor?</span><div class="chips" id="c-groups" role="group" aria-labelledby="c-groups-h"></div></div>
+          </fieldset>
+
+          <fieldset class="step">
+            <legend><b>2</b> Nerede gördün?</legend>
+            <div class="row">
+              <button type="button" class="btn btn-soft" id="c-gps">Şu an buradayım</button>
+              <button type="button" class="btn btn-soft" id="c-pick">Haritadan seç</button>
+            </div>
+            <div class="note" id="c-loc" role="status" aria-live="polite">Henüz seçilmedi</div>
+          </fieldset>
+
+          <fieldset class="step">
+            <legend><b>3</b> Birkaç bilgi <span class="muted">(isteğe bağlı)</span></legend>
+            <div class="row">
+              <label class="field"><span>Tarih</span><input type="date" id="c-date" /></label>
+              <label class="field"><span>Adın ya da takma adın</span><input type="text" id="c-name" maxlength="40" placeholder="Anonim" autocomplete="nickname" /></label>
+            </div>
+            <label class="field"><span>Okul ya da kulüp</span><input type="text" id="c-school" maxlength="80" /></label>
+            <label class="field"><span>Not</span><textarea id="c-note" rows="2" maxlength="400" placeholder="Ne yapıyordu, kaç taneydi…"></textarea></label>
+          </fieldset>
+          <!-- bot tuzağı -->
+          <div class="hp" aria-hidden="true"><label>Web siteniz <input type="text" id="c-website" name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+          <button class="btn btn-primary wide big" id="c-submit" type="submit">Haritaya gönder</button>
+          <div class="note" id="c-status" role="status" aria-live="polite"></div>
+          <p class="fine" id="c-moderation">Gönderiler, takım kısa bir kontrol yaptıktan sonra herkese görünür. Bu, siteyi sahte ve uygunsuz içerikten korumak için.</p>
+          <p class="fine" data-i18n-html="fine-community">Topluluk gözlemleri uzmanlarca doğrulanmaz ve açık veriden ayrı gösterilir. Gözlemini bilim insanlarına da ulaştırmak istersen <a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a>'e de yükle. Telefon, e-posta gibi kişisel bilgi yazma.</p>
+        </form>
+      </section>
+      <section class="tab-pane" id="tab-quiz" role="tabpanel" aria-labelledby="tabbtn-quiz" hidden>
+        <div id="qz"></div>
+      </section>
+      <section class="tab-pane" id="tab-impact" role="tabpanel" aria-labelledby="tabbtn-impact" hidden>
+        <div class="intro-card">
+          <h2 class="display">Birlikte büyüyen harita</h2>
+          <p>Topluluğun katkıları ve takımın etkinlikleri. Sayılar canlı olarak hesaplanır.</p>
+        </div>
+        <div class="team-card">
+          <div class="tc-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path class="tc-gear" d="M24 4l3 4 5-.8 1.3 4.8 4.7 1.6-.8 5L41 22l-3 4 .8 5-4.7 1.6-1.3 4.8-5-.8-3 4-3-4-5 .8-1.3-4.8-4.7-1.6.8-5L7 26l3-4-.8-5 4.7-1.6L15.2 7l5 .8z"/><path class="tc-leaf" d="M17 31c0-8 5-13 14-13 0 8-5 13-14 13z"/><path class="tc-vein" d="M17 31l9-8"/></svg>
+            <b>9021</b>
+          </div>
+          <p data-i18n-html="team-card"><b>Bunu kim yaptı?</b> İzmir Doğa Haritası, <b>FRC Takımı #9021</b>'in FIRST® BIOCORE 2026-27 sezonu Impact projesidir. İzmir'de herkes çevresindeki canlıları tanıyabilsin ve kayda geçirebilsin diye yaptık.</p>
+        </div>
+        <div class="stats" id="impact-stats"></div>
+        <h3 class="sec-title">Aylara göre topluluk gözlemleri</h3>
+        <div id="impact-chart" class="bars" role="img" aria-label="Son 12 ayın topluluk gözlemi grafiği"></div>
+        <h3 class="sec-title">Katkı veren okullar ve kulüpler</h3>
+        <ol class="rank-list" id="impact-schools"></ol>
+        <h3 class="sec-title">Etkinlikler</h3>
+        <ul class="events" id="events"></ul>
+
+        <details class="team-panel" id="team-panel">
+          <summary>Takım paneli</summary>
+          <div id="team-locked">
+            <label class="field"><span>Takım anahtarı</span><input type="password" id="admin-token" autocomplete="off" /></label>
+            <button class="btn btn-soft" id="admin-login" type="button">Giriş</button>
+            <div class="note" id="admin-note" role="status" aria-live="polite"></div>
+          </div>
+          <div id="team-open" hidden>
+            <h3 class="sec-title">Onay bekleyenler <span class="muted" id="mod-count"></span></h3>
+            <ul class="mod-list" id="mod-queue"></ul>
+            <h3 class="sec-title">Etkinlik ekle</h3>
+            <form id="event-form">
+              <label class="field"><span>Etkinlik</span><input id="e-title" maxlength="120" placeholder="Kuş Cenneti gözlem yürüyüşü" /></label>
+              <div class="row">
+                <label class="field"><span>Tarih</span><input type="date" id="e-date" /></label>
+                <label class="field"><span>Katılımcı</span><input type="number" id="e-count" min="0" inputmode="numeric" /></label>
+              </div>
+              <label class="field"><span>Yer</span><input id="e-place" maxlength="120" /></label>
+              <label class="field"><span>Tür</span>
+                <select id="e-kind"><option>Saha gözlemi</option><option>Okul atölyesi</option><option>Sunum</option><option>Ortaklık</option><option>Diğer</option></select>
+              </label>
+              <label class="field"><span>Not</span><textarea id="e-note" rows="2" maxlength="500"></textarea></label>
+              <button class="btn btn-primary wide" type="submit">Etkinliği kaydet</button>
+            </form>
+            <button class="btn btn-ghost wide" type="button" id="exp-impact">Etki raporunu indir (CSV)</button>
+            <button class="btn btn-ghost wide" type="button" id="admin-logout">Çıkış</button>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <footer class="credits" data-i18n-html="credits">
+      <b>FRC Takımı #9021</b> yapımıdır · Açık veri: <a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a> ·
+      <a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF</a> · Fotoğraflar sahiplerinin lisansıyla.
+    </footer>
+  </aside>
+
+  <main id="map-wrap" aria-label="Harita">
+    <div id="map" tabindex="0" aria-label="İzmir haritası. Ok tuşlarıyla kaydır, artı ve eksi ile yakınlaştır."></div>
+    <div class="source-bar" id="source-bar" role="group" aria-label="Haritada gösterilecek kaynaklar">
+      <button type="button" data-src="inat" class="on" aria-pressed="true"><i class="dot dot-inat" aria-hidden="true"></i>iNaturalist</button>
+      <button type="button" data-src="gbif" aria-pressed="false"><i class="dot dot-gbif" aria-hidden="true"></i>GBIF</button>
+      <button type="button" data-src="community" class="on" aria-pressed="true"><i class="dot dot-community" aria-hidden="true"></i>Topluluk <b id="community-count"></b></button>
+    </div>
+    <div class="map-info" id="map-info" role="status" aria-live="polite" hidden></div>
+    <div class="pick-hint" id="pick-hint" role="status" hidden>
+      <span>Gözlemin yerine tıkla <small>ya da haritayı kaydırıp Enter'a bas</small></span>
+      <button type="button" id="pick-cancel">Vazgeç</button>
+    </div>
+    <div class="crosshair" aria-hidden="true"></div>
+    <div class="map-loading" id="map-loading" role="status" hidden><span aria-hidden="true"></span>Yükleniyor</div>
+  </main>
+</div>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="false" aria-labelledby="drawer-title" hidden>
+  <button class="drawer-close" id="drawer-close" type="button" aria-label="Kapat">✕</button>
+  <div id="drawer-body"></div>
+</div>
+
+<!-- Paylaşılan profil -->
+<div class="onboard pdlg" id="profile-dlg" role="dialog" aria-modal="true" aria-labelledby="pd-title" hidden>
+  <div class="ob-card pd-card">
+    <button class="drawer-close" id="pd-close" type="button" aria-label="Kapat">✕</button>
+    <div id="pd-body"></div>
+  </div>
+</div>
+
+<!-- İlk açılış rehberi -->
+<div class="onboard" id="onboard" role="dialog" aria-modal="true" aria-labelledby="ob-title" hidden>
+  <div class="ob-card">
+    <div class="ob-art" id="ob-art" aria-hidden="true"></div>
+    <div class="ob-body">
+      <div class="ob-step" id="ob-step"></div>
+      <h2 class="display" id="ob-title"></h2>
+      <div id="ob-text"></div>
+    </div>
+    <div class="ob-foot">
+      <div class="ob-dots" id="ob-dots" aria-hidden="true"></div>
+      <button type="button" class="btn btn-ghost" id="ob-skip">Geç</button>
+      <button type="button" class="btn btn-primary" id="ob-next">İleri</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+<script src="js/core.js"></script>
+<script src="js/decor.js"></script>
+<script src="js/map.js"></script>
+<script src="js/districts.js"></script>
+<script src="js/guide.js"></script>
+<script src="js/community.js"></script>
+<script src="js/impact.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/onboarding.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

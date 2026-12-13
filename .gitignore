@@ -1,0 +1,7 @@
+node_modules/
+storage/
+blocklist.txt
+.netlify/
+.env
+.claude/
+*.tmp

@@ -1,0 +1,15 @@
+{
+  "name": "izmir-doga-haritasi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "İzmir'in biyoçeşitlilik haritası ve rehberi. FRC Takımı #9021.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}

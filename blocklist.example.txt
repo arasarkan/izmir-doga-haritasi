@@ -1,0 +1,2 @@
+# Yasaklı kelimeler: satır başına bir kelime. Kayıtlarda geçerse gönderi reddedilir.
+# Dosya kaydedilince sunucu birkaç saniye içinde yeni listeyi kullanır.

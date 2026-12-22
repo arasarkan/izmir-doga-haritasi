@@ -9,7 +9,54 @@ function moveInk(btn) {
   ink.style.left = btn.offsetLeft + 8 + 'px';
   ink.style.width = btn.offsetWidth - 16 + 'px';
 }
+// Telefonda alt çubuk: harita ve paneller ayrı ekranlar. Bir düğmede birden çok sekme olabilir.
+const NAV = { today: ['today'], explore: ['explore', 'districts'], contribute: ['contribute'], social: ['quiz', 'impact'] };
+const SUB_LABEL = { explore: t('Filtreler'), districts: t('İlçeler'), quiz: t('Quiz'), impact: t('Etki') };
+const navButtons = [...document.querySelectorAll('#bottom-nav button')];
+const lastOf = {};
+let currentTab = 'today';
+const navOf = tab => Object.keys(NAV).find(k => NAV[k].includes(tab));
+
+function setView(view) {
+  $('app').dataset.view = view;
+  const active = view === 'map' ? 'map' : navOf(currentTab);
+  navButtons.forEach(b => b.dataset.nav === active ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+}
+function showMap() { closeDrawer(); setView('map'); }
+function showPanel() {
+  if (picking) stopPicking();
+  setView('panel');
+}
+function renderSubNav() {
+  const tabs = NAV[navOf(currentTab)];
+  const box = $('sub-nav');
+  box.hidden = tabs.length < 2;
+  box.innerHTML = tabs.length < 2 ? '' : tabs.map(n =>
+    `<button type="button" data-sub="${n}" class="${n === currentTab ? 'on' : ''}" aria-pressed="${n === currentTab}">${SUB_LABEL[n]}</button>`).join('');
+}
+$('sub-nav').onclick = e => {
+  const name = e.target.closest('[data-sub]')?.dataset.sub;
+  if (!name || name === currentTab) return;
+  switchTab(name);
+  document.querySelector(`[data-sub="${name}"]`).focus();
+};
+navButtons.forEach(b => b.onclick = () => {
+  const nav = b.dataset.nav;
+  if (nav === 'map') return showMap();
+  // Haritadan aynı bölüme dönünce kaldığı yerden devam etsin
+  if (navOf(currentTab) === nav && $('app').dataset.view === 'map') return showPanel();
+  switchTab(lastOf[nav] || NAV[nav][0]);
+});
+
+function placeCredits() {
+  const c = document.querySelector('.credits');
+  if (isMobile.matches) $('tab-body').append(c); else $('panel').append(c);
+}
+isMobile.addEventListener('change', placeCredits);
+
 function switchTab(name) {
+  currentTab = name;
+  lastOf[navOf(name)] = name;
   tabButtons.forEach(b => {
     const on = b.dataset.tab === name;
     b.classList.toggle('on', on);
@@ -23,7 +70,8 @@ function switchTab(name) {
     p.hidden = !on;
   });
   $('tab-body').scrollTop = 0;
-  if (name !== 'contribute' && picking) stopPicking();
+  showPanel();
+  renderSubNav();
   if (name === 'contribute' && !formToken) fetchFormToken();
   if (name === 'quiz') refreshQuiz();
 }
@@ -44,6 +92,7 @@ document.fonts?.ready.then(() => moveInk(document.querySelector('.tabs .on')));
 
 (async function init() {
   addVines($('map-wrap'));
+  placeCredits();
   moveInk(document.querySelector('.tabs .on'));
   initOnboarding();
   // Harita verisi önce

@@ -184,6 +184,7 @@ async function loadSpot(s) {
 }
 
 function focusSpot(s) {
+  showMap();
   guideLayer.clearLayers();
   const c = L.circle([s.lat, s.lng], { radius: s.r * 1000, color: '#2c5a37', weight: 2, fillColor: '#5f8a3a', fillOpacity: .1, dashArray: '3 6' }).addTo(guideLayer);
   const tops = (s.top || []).map(r => `<li>${esc(r.taxon.preferred_common_name || r.taxon.name)} <span style="color:var(--ink-3)">${r.count}</span></li>`).join('');
@@ -252,6 +253,7 @@ async function openSpecies(t) {
       closeDrawer();
       setTaxon({ id: tx.id, name: tx.name, common: tx.preferred_common_name });
       switchTab('explore');
+      if (isMobile.matches) showMap();
     };
   } catch (e) {
     console.error(e);

@@ -122,7 +122,7 @@ function setPicked(lat, lng) {
   } else pickMarker.setLatLng([lat, lng]);
   const d = findDistrict(lat, lng);
   if (!d) picked = null; // İzmir dışı nokta seçili kalmasın
-  setNote('c-loc', d ? t('Seçildi: {d}. Yanlışsa işareti sürükle.', { d: d.properties.name }) : t('Bu nokta İzmir sınırları dışında. Lütfen İzmir içinde bir yer seç.'), d ? 'ok' : 'err');
+  setNote('c-loc', d ? t(isMobile.matches ? 'Seçildi: {d}. Değiştirmek için yeniden seç.' : 'Seçildi: {d}. Yanlışsa işareti sürükle.', { d: d.properties.name }) : t('Bu nokta İzmir sınırları dışında. Lütfen İzmir içinde bir yer seç.'), d ? 'ok' : 'err');
 }
 
 function stopPicking() {
@@ -132,26 +132,36 @@ function stopPicking() {
   document.removeEventListener('keydown', pickKeys);
 }
 function pickKeys(e) {
-  if (e.key === 'Enter' && !e.target.closest('input, textarea, select')) {
+  if (e.key === 'Enter' && !e.target.closest('input, textarea, select, button')) {
     e.preventDefault();
     const c = map.getCenter();
     setPicked(c.lat, c.lng);
-    stopPicking();
-    $('c-pick').focus();
-  } else if (e.key === 'Escape') stopPicking();
+    endPick();
+  } else if (e.key === 'Escape') endPick();
+}
+function endPick() {
+  showPanel();
+  $('c-pick').focus();
 }
 $('c-pick').onclick = () => {
+  showMap();
+  map.closePopup();
   picking = true;
   $('pick-hint').hidden = false;
   $('map-wrap').classList.add('picking');
   document.addEventListener('keydown', pickKeys);
   $('map').focus();
 };
-$('pick-cancel').onclick = stopPicking;
+$('pick-cancel').onclick = endPick;
+$('pick-ok').onclick = () => {
+  const c = map.getCenter();
+  setPicked(c.lat, c.lng);
+  endPick();
+};
 map.on('click', e => {
   if (!picking) return;
   setPicked(e.latlng.lat, e.latlng.lng);
-  stopPicking();
+  endPick();
 });
 $('c-gps').onclick = () => {
   if (!navigator.geolocation) return setNote('c-loc', t('Tarayıcın konum paylaşımını desteklemiyor.'), 'err');
@@ -247,6 +257,11 @@ $('contrib-form').onsubmit = async e => {
     setNote('c-status', pending
       ? t('Teşekkürler! Gözlemin alındı ({d}). Takım kontrol ettikten sonra herkes görecek; o zamana kadar haritada yalnızca sana görünür.', { d: rec.district })
       : t('Teşekkürler! Gözlemin haritaya eklendi ({d}).', { d: rec.district }), 'ok');
+    if (isMobile.matches) {
+      const see = Object.assign(document.createElement('button'), { type: 'button', className: 'btn btn-soft wide', textContent: t('Haritada göster') });
+      see.onclick = showMap;
+      $('c-status').append(see);
+    }
     map.flyTo([rec.lat, rec.lng], Math.max(map.getZoom(), 13), { duration: .8 });
     setTimeout(() => m.openPopup(), 900);
     refreshDistricts();

@@ -723,3 +723,53 @@ details.more[open] { padding-bottom: 10px; }
   .tabs button { font-size: 12px; }
   .qz-q { font-size: 19px; }
 }
+
+/* alt gezinme (telefon): harita ve paneller ayrı tam ekranlar */
+.bottom-nav, .sub-nav, .map-chips { display: none; }
+.pick-hint .pick-ok { background: var(--sun); color: var(--ink); font-weight: 700; white-space: nowrap; }
+.dist-pop { font-size: 13px; line-height: 1.5; margin-bottom: 8px; }
+.dist-pop b { font-size: 15px; }
+#c-status .btn { margin-top: 10px; }
+@media (max-width: 820px) {
+  #app { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
+  #panel, #map-wrap { grid-area: 1 / 1; height: auto; min-height: 0; }
+  #panel { border: 0; }
+  /* visibility: gizli harita boyutunu korur, Leaflet yeniden ölçmek zorunda kalmaz */
+  #map-wrap { isolation: isolate; }
+  #app[data-view=panel] #map-wrap, #app[data-view=map] #panel { visibility: hidden; }
+  .tabs { display: none; }
+  .brand { padding: 12px 16px 10px; border-bottom: 1px solid var(--line); }
+  .sub-nav { display: flex; margin: 12px 16px 2px; flex: none; }
+  .tab-body { padding: 8px 16px 20px; }
+  .tab-body .credits { margin: 28px -16px -20px; padding: 14px 16px; }
+
+  .bottom-nav {
+    grid-area: 2 / 1; position: relative; z-index: 3; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end;
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line);
+    box-shadow: 0 -6px 20px -12px rgba(34, 48, 31, .35);
+  }
+  .bottom-nav button {
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; min-width: 0; min-height: 52px;
+    padding: 6px 2px 5px; border: 0; border-radius: 12px; background: none; color: var(--ink-3); font-size: 11.5px; font-weight: 600; line-height: 1.2;
+    transition: color .2s;
+  }
+  .bottom-nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .bottom-nav button[aria-current] { color: var(--forest); }
+  .bottom-nav button[aria-current]:not(.nav-map) svg { fill: var(--sage); }
+  .nav-map i {
+    display: grid; place-items: center; width: 54px; height: 54px; margin-top: -20px; border-radius: 50%;
+    background: var(--moss); color: #fff; border: 4px solid var(--card); box-shadow: 0 4px 12px -2px rgba(34, 48, 31, .4);
+    transition: background .2s, transform .25s var(--spring);
+  }
+  .nav-map[aria-current] i { background: var(--forest); transform: scale(1.06); }
+
+  .map-chips { display: flex; justify-content: center; position: absolute; z-index: 500; top: 92px; left: 60px; right: 60px; pointer-events: none; }
+  .map-chips .chip { pointer-events: auto; background: var(--card); box-shadow: 0 4px 12px -4px rgba(34, 48, 31, .35); }
+  #map-wrap.picking .map-chips, #map-wrap.picking .source-bar { display: none; }
+  .map-loading { top: auto; bottom: 50px; left: 12px; transform: none; }
+  .leaflet-bottom { bottom: 18px; }
+  .legend { display: block; }
+  .pick-hint { width: calc(100% - 24px); bottom: 76px; border-radius: 18px; }
+  .pick-hint span { flex: 1; }
+  .pick-hint button { min-height: 40px; }
+}

@@ -34,7 +34,11 @@ const districtsReady = fetch('data/ilceler.geojson')
       onEachFeature: (f, layer) => {
         f._layer = layer;
         layer.bindTooltip(() => distTooltip(f.properties.name), { sticky: true, className: 'dist-tip' });
-        layer.on('click', () => { if (!picking) selectDistrict(f.properties.name, false); });
+        layer.on('click', e => {
+          if (picking) return;
+          if (isMobile.matches) districtPopup(f.properties.name, e.latlng, layer);
+          else selectDistrict(f.properties.name, false);
+        });
         layer.on('mouseover', () => layer.setStyle({ weight: 2.5, color: '#2c5a37' }));
         layer.on('mouseout', () => styleDistricts());
       },
@@ -172,6 +176,20 @@ function distTooltip(name) {
     `${d.community ? `<br>${t('{n} topluluk gözlemi', { n: fmt(d.community) })}` : ''}<br>${fmt(d.area)} km²`;
 }
 
+// Telefonda ilçeye dokunmak haritadan çıkarmasın: kısa bilgi, ayrıntı isteyene düğme
+function districtPopup(name, latlng, layer) {
+  layer.closeTooltip();
+  const el = document.createElement('div');
+  el.className = 'pop';
+  el.innerHTML = `<div class="dist-pop">${distTooltip(name)}</div><button type="button" class="btn btn-soft wide">${t('İlçe ayrıntısı')}</button>`;
+  el.querySelector('button').onclick = () => {
+    map.closePopup();
+    selectedDistrict = null;
+    selectDistrict(name, false);
+  };
+  L.popup({ minWidth: 170 }).setLatLng(latlng).setContent(el).openOn(map);
+}
+
 function selectDistrict(name, zoom) {
   selectedDistrict = selectedDistrict === name && !zoom ? null : name;
   const f = districts.find(x => x.properties.name === selectedDistrict);
@@ -210,9 +228,11 @@ function renderDistrictDetail() {
       <button class="btn btn-soft" data-a="filter">${t(isFiltered ? 'İlçe filtresini kaldır' : 'Sadece bu ilçeyi yükle')}</button>
     </div>`;
   box.querySelector('h3 button').onclick = () => selectDistrict(null, false);
-  box.querySelector('[data-a=zoom]').onclick = () => selectDistrict(d.name, true);
-  box.querySelector('[data-a=filter]').onclick = () =>
+  box.querySelector('[data-a=zoom]').onclick = () => { selectDistrict(d.name, true); showMap(); };
+  box.querySelector('[data-a=filter]').onclick = () => {
+    if (!isFiltered) showMap();
     setDistrictFilter(isFiltered ? null : districts.find(x => x.properties.name === d.name).properties);
+  };
 }
 
 // "Tüm kayıtlar": seçili filtrelerle her ilçenin API'deki toplamı

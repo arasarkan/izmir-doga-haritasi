@@ -1,6 +1,6 @@
 // Harita, iNaturalist/GBIF verisi ve Keşfet sekmesi.
 'use strict';
-const map = L.map('map', { preferCanvas: true, zoomControl: true }).setView([38.42, 27.14], 9);
+const map = L.map('map', { preferCanvas: true, zoomControl: true, zoomSnap: isMobile.matches ? .5 : 1 }).setView([38.42, 27.14], 9);
 const OSM_CREDIT = '&copy; ' + t('OpenStreetMap katkıcıları');
 const baseLayers = {
   [t('Doğa')]: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
@@ -38,7 +38,7 @@ fetch('data/izmir.geojson')
   .then(r => r.json())
   .then(geom => {
     const b = L.geoJSON(geom, { style: { color: '#2c5a37', weight: 2, fill: false, dashArray: '2 7', lineCap: 'round' }, interactive: false }).addTo(map);
-    map.fitBounds(b.getBounds(), { padding: [30, 30] });
+    map.fitBounds(b.getBounds(), { padding: isMobile.matches ? [12, 12] : [30, 30] });
   })
   .catch(() => {});
 
@@ -154,7 +154,7 @@ function renderMapInfo() {
     : viewMode === 'heat' ? `<span class="mi-key">${t('Renk koyulaştıkça gözlem artar')}</span>`
     : `<span class="mi-key">${t('Her nokta bir gözlem')}</span>`;
   el.innerHTML = `<span>${what}${comm}</span>${key}${partial ? `<button type="button">${t('Daha fazla')}</button>` : ''}`;
-  el.querySelector('button')?.addEventListener('click', () => { switchTab('explore'); $('limit').focus(); });
+  el.querySelector('button')?.addEventListener('click', () => { switchTab('explore'); $('limit').closest('details').open = true; $('limit').focus(); });
   el.hidden = false;
 }
 async function loadOpenData() {
@@ -162,7 +162,6 @@ async function loadOpenData() {
   const opts = currentOpts();
   const limit = +$('limit').value;
   const { inat, gbif } = state.sources;
-  $('load').disabled = true;
   showLoading(true);
   const prog = {};
   const totals = {};
@@ -200,7 +199,7 @@ async function loadOpenData() {
     console.error(e);
     if (run === loadRun) setNote('status', t('Hata: ') + e.message, 'err');
   } finally {
-    if (run === loadRun) { $('load').disabled = false; showLoading(false); }
+    if (run === loadRun) showLoading(false);
   }
 }
 function popupHTML(r) {
@@ -278,20 +277,20 @@ function renderStats() {
     const li = document.createElement('li');
     li.innerHTML = `<img src="${esc(s.thumb)}" alt="" loading="lazy" onerror="this.removeAttribute('src')" />
       <span class="nm">${esc(s.common || s.sci)}${s.common ? `<i>${esc(s.sci)}</i>` : ''}</span><span class="ct">${s.count}</span>`;
-    li.onclick = () => setTaxon({ id: s.taxonId, name: s.sci, common: s.common });
+    li.onclick = () => { showMap(); setTaxon({ id: s.taxonId, name: s.sci, common: s.common }); };
     ol.appendChild(li);
   }
 }
 function renderFilterChips() {
-  const box = $('filter-chips');
-  box.innerHTML = '';
-  const add = (label, onRemove) => {
+  const boxes = [$('filter-chips'), $('map-chips')];
+  boxes.forEach(b => { b.innerHTML = ''; });
+  const add = (label, onRemove) => boxes.forEach(box => {
     const c = document.createElement('span');
     c.className = 'chip removable';
     c.innerHTML = `${esc(label)} <button type="button" aria-label="${t('Kaldır')}">✕</button>`;
     c.querySelector('button').onclick = onRemove;
     box.appendChild(c);
-  };
+  });
   if (state.taxonFilter) add(state.taxonFilter.common || state.taxonFilter.name, () => setTaxon(null));
   if (state.districtFilter) add(t('İlçe: ') + state.districtFilter.name, () => setDistrictFilter(null));
 }
@@ -333,7 +332,7 @@ $('exp-csv').onclick = () => {
 };
 groupChips($('group-chips'), { onChange: id => { exploreGroup = id; } });
 taxonAutocomplete($('taxon'), $('taxon-suggest'), t => setTaxon({ id: t.id, name: t.name, common: t.preferred_common_name }));
-$('load').onclick = loadOpenData;
+$('load').onclick = () => { showMap(); loadOpenData(); };
 document.querySelectorAll('#view button').forEach(b => b.onclick = () => {
   pressOne(document.querySelectorAll('#view button'), b);
   viewMode = b.dataset.v;

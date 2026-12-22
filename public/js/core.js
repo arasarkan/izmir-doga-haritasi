@@ -45,6 +45,7 @@ const todayISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.g
 const daysAgoISO = n => { const d = new Date(Date.now() - n * 864e5); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
 const fmtDate = s => { if (!s) return ''; const [y, m, d] = s.split('-'); return `${+d} ${MONTHS[+m - 1]} ${y}`; };
 
+const isMobile = matchMedia('(max-width: 820px)');
 function setNote(el, msg, kind = '') {
   el = typeof el === 'string' ? $(el) : el;
   el.textContent = msg;

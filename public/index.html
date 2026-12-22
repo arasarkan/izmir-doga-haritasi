@@ -26,7 +26,7 @@
 </head>
 <body>
 <a class="skip" href="#tab-body">İçeriğe geç</a>
-<div id="app">
+<div id="app" data-view="panel">
   <aside id="panel" aria-label="Kontrol paneli">
     <header class="brand">
       <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
@@ -58,6 +58,8 @@
       <button role="tab" id="tabbtn-impact" aria-controls="tab-impact" aria-selected="false" tabindex="-1" data-tab="impact">Etki</button>
       <span class="tab-ink" aria-hidden="true"></span>
     </nav>
+
+    <div class="seg sub-nav" id="sub-nav" role="group" aria-label="Alt bölümler" hidden></div>
 
     <div class="tab-body" id="tab-body" tabindex="-1">
       <section class="tab-pane on" id="tab-today" role="tabpanel" aria-labelledby="tabbtn-today">
@@ -282,13 +284,38 @@
       <button type="button" data-src="community" class="on" aria-pressed="true"><i class="dot dot-community" aria-hidden="true"></i>Topluluk <b id="community-count"></b></button>
     </div>
     <div class="map-info" id="map-info" role="status" aria-live="polite" hidden></div>
+    <div class="map-chips chips" id="map-chips"></div>
     <div class="pick-hint" id="pick-hint" role="status" hidden>
-      <span>Gözlemin yerine tıkla <small>ya da haritayı kaydırıp Enter'a bas</small></span>
+      <span>Gözlemin yerine tıkla <small>ya da haritayı kaydırıp artıyı üstüne getir</small></span>
+      <button type="button" class="pick-ok" id="pick-ok">Burayı seç</button>
       <button type="button" id="pick-cancel">Vazgeç</button>
     </div>
     <div class="crosshair" aria-hidden="true"></div>
     <div class="map-loading" id="map-loading" role="status" hidden><span aria-hidden="true"></span>Yükleniyor</div>
   </main>
+
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Ana gezinme">
+    <button type="button" data-nav="today" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>
+      <span>Bugün</span>
+    </button>
+    <button type="button" data-nav="explore">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4l5 5"/></svg>
+      <span>Keşfet</span>
+    </button>
+    <button type="button" data-nav="map" class="nav-map">
+      <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5l5.5-2.3 6 2.3 5.5-2.3v13.3L15 19.8l-6-2.3-5.5 2.3zM9 4.2v13.3M15 6.5v13.3"/></svg></i>
+      <span>Harita</span>
+    </button>
+    <button type="button" data-nav="contribute">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+      <span>Ekle</span>
+    </button>
+    <button type="button" data-nav="social">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0zM7.5 5.5H4.2c0 3 1.2 4.8 3.6 5M16.5 5.5h3.3c0 3-1.2 4.8-3.6 5M12 14v3.5M8.5 20.2h7"/></svg>
+      <span>Topluluk</span>
+    </button>
+  </nav>
 </div>
 
 <div class="drawer" id="drawer" role="dialog" aria-modal="false" aria-labelledby="drawer-title" hidden>

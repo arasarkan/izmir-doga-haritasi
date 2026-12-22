@@ -110,6 +110,7 @@ function renderModQueue() {
     li.querySelector('[data-a=ok]').onclick = () => approveCommunity(r.id);
     li.querySelector('[data-a=del]').onclick = () => removeCommunity(r.id);
     li.querySelector('[data-a=show]').onclick = () => {
+      showMap();
       map.flyTo([r.lat, r.lng], 15, { duration: .8 });
       setTimeout(() => communityLayer.eachLayer(m => { if (m._cid === r.id) m.openPopup(); }), 900);
     };

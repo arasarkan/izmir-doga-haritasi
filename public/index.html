@@ -51,6 +51,7 @@
 
     <nav class="tabs" role="tablist" aria-label="Bölümler">
       <button role="tab" id="tabbtn-today" aria-controls="tab-today" aria-selected="true" data-tab="today" class="on">Bugün</button>
+      <button role="tab" id="tabbtn-agenda" aria-controls="tab-agenda" aria-selected="false" tabindex="-1" data-tab="agenda">Gündem</button>
       <button role="tab" id="tabbtn-explore" aria-controls="tab-explore" aria-selected="false" tabindex="-1" data-tab="explore">Keşfet</button>
       <button role="tab" id="tabbtn-districts" aria-controls="tab-districts" aria-selected="false" tabindex="-1" data-tab="districts">İlçeler</button>
       <button role="tab" id="tabbtn-contribute" aria-controls="tab-contribute" aria-selected="false" tabindex="-1" data-tab="contribute" class="tab-cta">Ekle</button>
@@ -68,6 +69,7 @@
           <h2 class="display" id="today-title">İzmir'de bugün neler var?</h2>
           <p id="today-lede" class="lede">Mevsimin canlıları yükleniyor…</p>
           <div class="pulse-row" id="today-pulse"></div>
+          <button type="button" class="ag-item ag-teaser" id="ag-teaser" hidden></button>
           <button class="btn btn-soft" id="near-me" type="button">
             <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3"/><path d="M10 1v3M10 16v3M1 10h3M16 10h3"/><circle cx="10" cy="10" r="6.5" fill="none"/></svg>
             <span>Yakınımda ne var?</span>
@@ -85,6 +87,32 @@
 
         <h3 class="sec-title">Son 7 gün</h3>
         <div class="strip" id="recent-strip"></div>
+      </section>
+      <section class="tab-pane" id="tab-agenda" role="tabpanel" aria-labelledby="tabbtn-agenda" hidden>
+        <div class="today-date" id="ag-date"></div>
+        <h2 class="display">İzmir doğasında gündem</h2>
+        <div class="pulse-row" id="ag-now"></div>
+        <ul class="ag-alerts" id="ag-alerts"></ul>
+
+        <h3 class="sec-title" id="ag-news-h">Doğa haberleri</h3>
+        <div class="chips" id="ag-topics" role="group" aria-labelledby="ag-news-h"></div>
+        <ul class="ag-list" id="ag-news"></ul>
+        <button class="btn btn-ghost wide" id="ag-more" type="button" hidden>Daha fazla göster</button>
+
+        <div id="ag-wx" hidden>
+          <h3 class="sec-title">Önümüzdeki günler</h3>
+          <ul class="ag-days" id="ag-days"></ul>
+          <p class="fine">Hava notları otomatik tahminden üretilir, resmî uyarı değildir. Uyarılar için: <a href="https://www.mgm.gov.tr" target="_blank" rel="noopener">Meteoroloji (MGM)</a></p>
+        </div>
+
+        <h3 class="sec-title">Depremler <span class="muted">3 ve üzeri, son 30 gün</span></h3>
+        <ul class="ag-list" id="ag-quakes"></ul>
+        <button class="btn btn-ghost wide" id="ag-quakes-more" type="button" hidden>Hepsini göster</button>
+
+        <h3 class="sec-title">Gökyüzü takvimi</h3>
+        <ul class="ag-sky" id="ag-sky"></ul>
+
+        <p class="fine" data-i18n-html="fine-agenda">Haber başlıkları gazetelerin ve derneklerin kendi yayın akışlarından otomatik seçilir; haber kaynağın sitesinde açılır. Deprem: <a href="https://www.seismicportal.eu" target="_blank" rel="noopener">EMSC</a> · Hava ve deniz: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> · Doğa olayları: <a href="https://eonet.gsfc.nasa.gov" target="_blank" rel="noopener">NASA EONET</a></p>
       </section>
       <section class="tab-pane" id="tab-explore" role="tabpanel" aria-labelledby="tabbtn-explore" hidden>
         <p class="lede tight">Haritada neyi görmek istediğini seç.</p>
@@ -285,6 +313,10 @@
     </div>
     <div class="map-info" id="map-info" role="status" aria-live="polite" hidden></div>
     <div class="map-chips chips" id="map-chips"></div>
+    <div class="map-tools" id="map-tools" role="group" aria-label="Harita ayarları">
+      <button type="button" data-open="explore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Filtrele</button>
+      <button type="button" data-open="districts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l7-2 9 3-2 12-8 1-6-4zM11 4l-1 8-6 4M10 12l9 1"/></svg>İlçeler</button>
+    </div>
     <div class="pick-hint" id="pick-hint" role="status" hidden>
       <span>Gözlemin yerine tıkla <small>ya da haritayı kaydırıp artıyı üstüne getir</small></span>
       <button type="button" class="pick-ok" id="pick-ok">Burayı seç</button>
@@ -299,9 +331,9 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>
       <span>Bugün</span>
     </button>
-    <button type="button" data-nav="explore">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4l5 5"/></svg>
-      <span>Keşfet</span>
+    <button type="button" data-nav="agenda">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v12.5a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2zM17 9h3v8.5a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h3.5"/></svg>
+      <span>Gündem</span>
     </button>
     <button type="button" data-nav="map" class="nav-map">
       <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5l5.5-2.3 6 2.3 5.5-2.3v13.3L15 19.8l-6-2.3-5.5 2.3zM9 4.2v13.3M15 6.5v13.3"/></svg></i>
@@ -357,6 +389,7 @@
 <script src="js/map.js"></script>
 <script src="js/districts.js"></script>
 <script src="js/guide.js"></script>
+<script src="js/agenda.js"></script>
 <script src="js/community.js"></script>
 <script src="js/impact.js"></script>
 <script src="js/quiz.js"></script>

@@ -10,7 +10,7 @@ function moveInk(btn) {
   ink.style.width = btn.offsetWidth - 16 + 'px';
 }
 // Telefonda alt çubuk: harita ve paneller ayrı ekranlar. Bir düğmede birden çok sekme olabilir.
-const NAV = { today: ['today'], explore: ['explore', 'districts'], contribute: ['contribute'], social: ['quiz', 'impact'] };
+const NAV = { today: ['today'], agenda: ['agenda'], map: ['explore', 'districts'], contribute: ['contribute'], social: ['quiz', 'impact'] };
 const SUB_LABEL = { explore: t('Filtreler'), districts: t('İlçeler'), quiz: t('Quiz'), impact: t('Etki') };
 const navButtons = [...document.querySelectorAll('#bottom-nav button')];
 const lastOf = {};
@@ -31,11 +31,13 @@ function renderSubNav() {
   const tabs = NAV[navOf(currentTab)];
   const box = $('sub-nav');
   box.hidden = tabs.length < 2;
-  box.innerHTML = tabs.length < 2 ? '' : tabs.map(n =>
+  const back = tabs === NAV.map ? `<button type="button" data-sub="map">‹ ${t('Harita')}</button>` : '';
+  box.innerHTML = tabs.length < 2 ? '' : back + tabs.map(n =>
     `<button type="button" data-sub="${n}" class="${n === currentTab ? 'on' : ''}" aria-pressed="${n === currentTab}">${SUB_LABEL[n]}</button>`).join('');
 }
 $('sub-nav').onclick = e => {
   const name = e.target.closest('[data-sub]')?.dataset.sub;
+  if (name === 'map') return showMap();
   if (!name || name === currentTab) return;
   switchTab(name);
   document.querySelector(`[data-sub="${name}"]`).focus();
@@ -47,6 +49,11 @@ navButtons.forEach(b => b.onclick = () => {
   if (navOf(currentTab) === nav && $('app').dataset.view === 'map') return showPanel();
   switchTab(lastOf[nav] || NAV[nav][0]);
 });
+
+$('map-tools').onclick = e => {
+  const name = e.target.closest('[data-open]')?.dataset.open;
+  if (name) switchTab(name);
+};
 
 function placeCredits() {
   const c = document.querySelector('.credits');
@@ -74,6 +81,7 @@ function switchTab(name) {
   renderSubNav();
   if (name === 'contribute' && !formToken) fetchFormToken();
   if (name === 'quiz') refreshQuiz();
+  if (name === 'agenda') loadAgenda();
 }
 tabButtons.forEach((b, i) => {
   b.onclick = () => switchTab(b.dataset.tab);
@@ -99,6 +107,7 @@ document.fonts?.ready.then(() => moveInk(document.querySelector('.tabs .on')));
   loadOpenData();
   await loadCommunity();
   initGuide();
+  loadAgenda();
   initImpact();
   initQuiz();
   await districtsReady;

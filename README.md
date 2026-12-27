@@ -5,6 +5,7 @@
 - **Açık veri:** iNaturalist ve GBIF'teki İzmir gözlemleri.
 - **Topluluk:** Herkesin fotoğraf ve konumla ekleyebildiği gözlemler. Haritada ayrı bir katmanda, "doğrulanmadı" etiketiyle görünür.
 - **Bugün:** O ay İzmir'de görülebilecek türler, doğa noktaları, yakınındaki gözlemler.
+- **Gündem:** İzmir'le ilgili doğa haberleri, depremler, hava ve deniz durumu, gökyüzü takvimi.
 - **Quiz:** İzmir'in doğası üzerine kısa quizler, haneler ve lider tablosu.
 - **Etki:** Katkı istatistikleri, takımın etkinlikleri ve CSV etki raporu.
 
@@ -43,9 +44,11 @@ Netlify'da `ADMIN_TOKEN` ortam değişkenini tanımlamayı unutmayın.
 |---|---|
 | `public/` | Site: `index.html`, `css/`, `js/`, ilçe sınırları (`data/`) |
 | `lib/app.js` | API: topluluk gözlemleri, etkinlikler, spam koruması |
+| `lib/agenda.js` | Gündem: haber süzgeci, deprem, hava ve deniz verisi |
 | `lib/game.js`, `lib/quizzes.js` | Quiz, profiller, lider tablosu ve sorular |
 | `lib/store-fs.js` | Yerel dosya deposu (Netlify'da Blobs kullanılır) |
 | `netlify/functions/api.mjs` | Netlify fonksiyonu |
+| `netlify/functions/agenda-cron.mjs` | Gündemi saatte bir tazeler |
 | `server.js` | Yerel geliştirme sunucusu |
 | `scripts/build-districts.js` | İlçe sınırlarını iNaturalist'ten yeniden üretir |
 
@@ -59,6 +62,13 @@ Dört hane var: Flamingo, Caretta, Fok ve Zeytin. Oyuncu kısa bir kişilik test
   - E-posta ya da şifre yok. Profil açılınca bir kez kurtarma kodu verilir; başka cihazdan giriş bu kodla yapılır. Kod kaybolursa profil geri gelmez.
   - Sunucu kodu değil, imza anahtarıyla alınmış özetini saklar. `SECRET` değişirse eski kodlar geçersiz olur.
 - **Sınırlar:** Saatte 10 giriş denemesi, günde 3 yeni profil (bağlantı başına), saatte 30 quiz (oyuncu başına).
+
+## Gündem
+
+- **Haberler:** `lib/agenda.js` içindeki `FEEDS` listesindeki RSS akışlarından gelir. Başlığında doğayla ilgili bir kelime (`TOPICS`) geçen ve İzmir'den söz eden haberler alınır; `SKIP` listesindekiler elenir. Yalnızca başlık, kaynak ve bağlantı saklanır, 90 gün sonra silinir.
+- **Gizleme:** Süzgeçten yanlış bir haber geçerse, takım anahtarıyla giriş yapınca haberin yanında çıkan ✕ ile gizlenir.
+- **Diğer kaynaklar:** Depremler EMSC'den, hava ve deniz Open-Meteo'dan, yangın gibi olaylar NASA EONET'ten gelir. Hiçbiri anahtar istemez. Open-Meteo'nun ücretsiz kullanımı ticari olmayan siteler içindir.
+- **Gökyüzü takvimi:** Tarayıcıda hesaplanır (`public/js/agenda.js`).
 
 ## Spam koruması
 

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kendi şehrinin doğa haritasını yap · FRC 9021</title>
+<meta name="description" content="Yaşadığın yerin canlılarını haritaya dökmek için açık kaynak rehber. İzmir Doğa Haritası’nı yapan FRC Takımı #9021’den.">
+<meta name="theme-color" content="#2c5a37">
+<link rel="alternate" hreflang="en" href="guide.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 26C6 13 14 5 27 5c0 13-8 21-21 21z' fill='%234f8a3c'/%3E%3Cpath d='M6 26L20 12' stroke='%23f5f1e6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..700,100&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/rehber.css">
+</head>
+<body>
+<a class="skip" href="#rehber">İçeriğe geç</a>
+<div class="top"><a href="./">← İzmir Doğa Haritası</a><a href="guide.html" lang="en" hreflang="en">English</a></div>
+<header class="hero">
+  <div><h1>Kendi şehrinin doğa haritasını yap</h1>
+    <p>Biz İzmir’den bir robot takımıyız. Kentte hangi kuş, hangi ot, hangi böcek var diye bir harita yaptık. Burada aynısını kendi şehrin, köyün ya da okulunun bahçesi için nasıl yapacağını anlatıyoruz.</p>
+    <p>Kodların hepsi açık, alıp kullanabilirsin. Kod yazmayı hiç bilmiyorsan da bir yolu var.</p></div>
+  <svg viewBox="0 0 460 340" aria-hidden="true">
+      <ellipse cx="232" cy="312" rx="180" ry="13" fill="#e2dac5"/>
+      <g stroke="#2c5a37" stroke-width="3" stroke-linejoin="round">
+        <path d="M52 134 L160 104 L160 272 L52 302 Z" fill="#dfe9cc"/>
+        <path d="M160 104 L290 136 L290 304 L160 272 Z" fill="#fbf9f3"/>
+        <path d="M290 136 L404 106 L404 274 L290 304 Z" fill="#dfe9cc"/>
+      </g>
+      <path d="M52 232 C84 214 112 236 160 218 C208 202 238 250 290 236 C330 224 362 246 404 222 L404 274 L290 304 L160 272 L52 302 Z" fill="#a9cdd3" opacity=".75"/>
+      <path d="M78 176 C104 158 128 182 160 166 C196 150 226 194 290 178 C328 168 352 184 384 164" fill="none" stroke="#a84c30" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"/>
+      <g fill="none" stroke="#5f8a3a" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M186 258 q7 -6 14 0 t14 0"/><path d="M318 268 q7 -6 14 0 t14 0"/><path d="M84 270 q7 -6 14 0 t14 0"/></g>
+      <g class="sprout"><path d="M112 168 C108 132 116 104 110 66" fill="none" stroke="#2c5a37" stroke-width="4" stroke-linecap="round"/>
+        <path d="M111 118 C84 114 70 94 70 76 C94 78 110 94 111 118 Z" fill="#8fb36d" stroke="#2c5a37" stroke-width="2.5"/>
+        <path d="M111 96 C132 90 144 72 142 52 C122 56 110 74 111 96 Z" fill="#b8cfa2" stroke="#2c5a37" stroke-width="2.5"/>
+        <path d="M110 68 C98 54 100 34 110 22 C121 34 122 54 110 68 Z" fill="#8fb36d" stroke="#2c5a37" stroke-width="2.5"/></g>
+      <g class="sprout b"><path d="M344 168 C346 146 340 128 344 100" fill="none" stroke="#2c5a37" stroke-width="4" stroke-linecap="round"/>
+        <g fill="#e3a52b" stroke="#a8741a" stroke-width="2"><ellipse cx="344" cy="74" rx="8" ry="14"/><ellipse cx="344" cy="110" rx="8" ry="14"/><ellipse cx="326" cy="92" rx="14" ry="8"/><ellipse cx="362" cy="92" rx="14" ry="8"/></g>
+        <circle cx="344" cy="92" r="10" fill="#7a5a2a"/>
+        <path d="M344 148 C358 144 368 134 368 122 C354 124 345 134 344 148 Z" fill="#8fb36d" stroke="#2c5a37" stroke-width="2.5"/></g>
+      <g class="sprout c"><path d="M232 176 L232 128 M246 178 L250 130" stroke="#c9667f" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M208 112 C214 92 246 88 268 106 C274 112 280 112 286 108 C282 126 256 138 232 132 C218 129 208 122 208 112 Z" fill="#eaa0b2" stroke="#a84c62" stroke-width="2.5"/>
+        <path d="M212 112 C192 100 218 78 204 60 C198 50 184 52 182 62" fill="none" stroke="#a84c62" stroke-width="10" stroke-linecap="round"/>
+        <path d="M212 112 C192 100 218 78 204 60 C198 50 184 52 182 62" fill="none" stroke="#eaa0b2" stroke-width="6" stroke-linecap="round"/>
+        <path d="M178 60 C172 64 172 74 178 80 L186 66 Z" fill="#22301f"/><circle cx="193" cy="55" r="2" fill="#22301f"/></g>
+    </svg>
+</header>
+<div class="page">
+  <div class="vine" aria-hidden="true"><svg viewBox="0 0 90 990" preserveAspectRatio="xMidYMin meet"><path class="stem" d="M45 4 Q76 53 45 102 Q14 151 45 200 Q76 249 45 298 Q14 347 45 396 Q76 445 45 494 Q14 543 45 592 Q76 641 45 690 Q14 739 45 788 Q76 837 45 886 Q14 935 45 984"/><path class="lf r" d="M60.5 55 C68.5 35 82.5 39 87.5 47 C82.5 63 72.5 63 60.5 55 Z"/><path class="lf l" d="M29.5 153 C19.5 133 1.5 137 -2.5 145 C3.5 161 17.5 161 29.5 153 Z"/><path class="lf r" d="M60.5 251 C68.5 231 82.5 235 87.5 243 C82.5 259 72.5 259 60.5 251 Z"/><path class="lf l" d="M29.5 349 C19.5 329 1.5 333 -2.5 341 C3.5 357 17.5 357 29.5 349 Z"/><path class="lf r" d="M60.5 447 C68.5 427 82.5 431 87.5 439 C82.5 455 72.5 455 60.5 447 Z"/><path class="lf l" d="M29.5 545 C19.5 525 1.5 529 -2.5 537 C3.5 553 17.5 553 29.5 545 Z"/><path class="lf r" d="M60.5 643 C68.5 623 82.5 627 87.5 635 C82.5 651 72.5 651 60.5 643 Z"/><path class="lf l" d="M29.5 741 C19.5 721 1.5 725 -2.5 733 C3.5 749 17.5 749 29.5 741 Z"/><path class="lf r" d="M60.5 839 C68.5 819 82.5 823 87.5 831 C82.5 847 72.5 847 60.5 839 Z"/><path class="lf l" d="M29.5 937 C19.5 917 1.5 921 -2.5 929 C3.5 945 17.5 945 29.5 937 Z"/></svg></div>
+  <main id="rehber">
+    <section>
+      <h2>Önce şehrine bir bak</h2>
+      <p>Haritayı doldurmak için sıfırdan veri toplaman gerekmiyor. Dünyanın her yerinden insanlar yıllardır gördükleri canlıların fotoğrafını <a href="https://www.inaturalist.org">iNaturalist</a>’e yüklüyor. Büyük ihtimalle senin mahallenden bile kayıt var.</p>
+      <form class="find" id="find">
+        <label for="q">Neresinin haritasını yapacaksın?</label>
+        <div class="row"><input id="q" name="q" type="search" placeholder="Eskişehir" autocomplete="off" required minlength="2"><button class="btn">Bul</button></div>
+        <div id="found" aria-live="polite"></div>
+      </form>
+      <p>Çıkan iki numarayı bir kenara yaz, aşağıda lazım olacak. “Mini haritada gör” dersen şehrinin son kayıtları hemen önüne gelir. Harita boşsa üzülme, ilk dolduran sen olursun.</p>
+    </section>
+
+    <section>
+      <h2>Üç yol var, birini seç</h2>
+      <h3>Kod yazmadan</h3>
+      <p>iNaturalist’te bir proje aç, yerini şehrin olarak seç. O bölgede kim ne yüklerse projende toplanır; harita, tür listesi ve katılımcı sıralaması kendiliğinden gelir. Bir sınıfla ya da mahalle grubuyla başlayacaksan bizce en doğrusu bu. Yeni hesaplardan önce biraz gözlem eklemelerini isteyebiliyorlar, o yüzden hesabı erken aç.</p>
+      <h3>Tek dosyalık mini harita</h3>
+      <p>Kendi sayfan olsun istiyorsan küçük bir başlangıç dosyası hazırladık. İndir, çift tıkla, çalışır. Değiştireceğin yer dört satır.</p>
+      <h3>Bizim sitenin kopyası</h3>
+      <p>İlçe karşılaştırması, insanların gözlem eklemesi, quiz, gündem… Hepsini istiyorsan bizim kodu kopyalayıp şehrine uyarlayabilirsin. Daha uzun iş. Takımda biraz JavaScript bilen biri olsun.</p>
+    </section>
+
+    <section>
+      <h2>Mini harita</h2>
+      <p><a class="btn" href="mini-harita.html" download="mini-harita.html">Dosyayı indir</a></p>
+      <p>Dosyayı Not Defteri’yle ya da sevdiğin bir düzenleyiciyle aç ve şu bölümü bul:</p>
+      <pre><code>const SEHIR = {
+  ad: 'Eskişehir',
+  yer: 12255,
+  dil: 'tr',
+  adet: 200,
+};</code></pre>
+      <p>Adı ve yukarıda bulduğun iNaturalist numarasını yaz, kaydet, dosyaya çift tıkla. Bu kadar. Beğendiysen renklerle oyna, canlı gruplarını değiştir, başlığa okulunun adını koy. Bozarsan yeniden indirirsin.</p>
+      <p>Başkaları da görsün istersen dosyanın adını <code>index.html</code> yap, bir klasöre koy ve klasörü <a href="https://app.netlify.com/drop">Netlify Drop</a> sayfasına sürükle. Sana bir adres verir. Adresin kalıcı olması için hesap açman gerekiyor.</p>
+    </section>
+
+    <section>
+      <h2>Bizim siteyi şehrine uyarlamak</h2>
+      <p>Bilgisayarında <a href="https://nodejs.org">Node.js</a> (20 ya da üstü) ve <a href="https://git-scm.com">Git</a> olsun. Sonra:</p>
+      <pre><code>git clone https://github.com/arasarkan/izmir-doga-haritasi.git
+cd izmir-doga-haritasi
+npm install
+node server.js</code></pre>
+      <p>Tarayıcıda <code>http://localhost:8080</code> adresini aç. Karşına İzmir gelecek. Şimdi onu kendi şehrin yapalım.</p>
+      <h3>Sınırlar</h3>
+      <p><code>scripts/build-districts.js</code> dosyasının başındaki bölümü değiştir. GBIF kodunun sonundaki <code>_1</code>’i yazma.</p>
+      <pre><code>const CITY = {
+  name: 'Eskişehir',
+  inat: 12255,
+  gadm: 'TUR.32',
+  districts: [],
+};</code></pre>
+      <p>Ardından <code>node scripts/build-districts.js</code> çalıştır. <code>districts</code> boş kalırsa bütün şehir tek parça sayılır, başlangıç için yeter. İlçeleri de istiyorsan her birini yukarıdaki kutuda arat ve numaralarını virgülle bu listeye yaz. Üretilen dosyanın adı <code>izmir.geojson</code> olarak kalıyor, ona dokunma; kod o adla arıyor.</p>
+      <h3>Diğer dosyalar</h3>
+      <table class="files"><tbody>
+        <tr><th scope="row"><code>public/js/core.js</code></th><td>En üstteki iki satır: iNaturalist numarası ve GBIF kodu (burada <code>_1</code> ile).</td></tr>
+        <tr><th scope="row"><code>public/js/map.js</code></th><td>Üçüncü satırda haritanın açıldığı nokta.</td></tr>
+        <tr><th scope="row"><code>public/js/guide.js</code></th><td><code>SPOTS</code> listesi: gidip gezilecek yerler. En eğlenceli kısmı bu, takımca oturup yazın.</td></tr>
+        <tr><th scope="row"><code>lib/agenda.js</code></th><td>Gündem: yerel gazetelerin akışları, ilçe adları, deprem için bakılan alan ve hava durumunun koordinatları.</td></tr>
+        <tr><th scope="row"><code>lib/quizzes.js</code><br><code>public/js/quiz.js</code></th><td>Sorular ve haneler. Flamingo ile Zeytin bizim buraların şakası, sizinki başka olsun.</td></tr>
+        <tr><th scope="row"><code>public/index.html</code><br><code>public/js/i18n.js</code></th><td>Görünen yazılar. Türkçe metni değiştirince sözlükteki karşılığını da değiştir, yoksa İngilizcesi kaybolur.</td></tr>
+      </tbody></table>
+      <p>En sonda bütün klasörde “zmir” diye arat. Baştaki harf bazen İ bazen I olduğu için böyle aramak daha garanti. Takım numaramızı da kendi adınızla değiştirmeyi unutmayın.</p>
+      <h3>Yayına almak</h3>
+      <p>Biz Netlify kullanıyoruz, ücretsiz planı bize yetti. Klasörün içindeyken:</p>
+      <pre><code>npm install -g netlify-cli
+netlify login
+netlify sites:create
+netlify env:set ADMIN_TOKEN "uzun-ve-tahmin-edilemez-bir-sey"
+netlify deploy --prod --dir public</code></pre>
+      <p><code>ADMIN_TOKEN</code> takım panelinin anahtarı. Gönderilen gözlemleri bununla onaylıyorsun. Kimseye verme, GitHub’a da yükleme.</p>
+    </section>
+
+    <section>
+      <h2>Bizim takıldığımız yerler</h2>
+      <p>Bunları baştan bilseydik birkaç şeyi iki kere yapmazdık.</p>
+      <div class="note"><h3>“Burada 2 yazıyor, bu ne?”</h3><p>Haritada yakın noktalar birleşip üstünde sayı olan bir yuvarlağa dönüşüyor. Bize çok açık geliyordu. İlk bakan kişi sayının ne olduğunu anlamadı. Haritanın üstüne “= bölgedeki gözlem” diye küçücük bir açıklama koyduk.</p></div>
+      <div class="note r"><h3>Harita neden geç geliyor?</h3><p>iNaturalist saniyede bir istekten fazlasını sevmiyor, biz de istekleri sıraya dizdik. Meğer sıranın başına tür kartları geçmiş, harita arkada bekliyormuş. Önce haritayı istemek yetti.</p></div>
+      <div class="note"><h3>Telefonda yarım harita</h3><p>Telefonda üste haritayı, alta menüyü koymuştuk. İkisi de küçücük kaldı, ikisini de kullanmak zordu. Şimdi altta bir çubuk var ve her ekran tek bir iş yapıyor. Siteni ilk günden telefonda dene.</p></div>
+      <div class="note r"><h3>Adı Deniz olan herkes</h3><p>Doğa haberlerini ayıklamak için “deniz” kelimesini arayınca karşımıza adı Deniz olan siyasetçiler çıktı. “Kuş” da Kuşadası’nı getiriyor. Kelime süzgeci yazacaksan önce gerçek başlıklarla dene.</p></div>
+    </section>
+
+    <section>
+      <h2>İnsanları çağırmadan önce</h2>
+      <h3>Yuvaların yerini verme</h3>
+      <p>Nadir bir kuşun yuvasını ya da bir orkidenin tam yerini herkese göstermek ona zarar verebilir. iNaturalist hassas türlerin konumunu kendiliğinden bulanıklaştırıyor. Kendi topladığın kayıtlarda bu iş sana düşüyor.</p>
+      <h3>Çocukları ve evleri düşün</h3>
+      <p>Fotoğrafta yüz olmasın. Bahçede çekilmiş bir kirpi fotoğrafı, birinin ev adresi demek. Gerçek ad yerine takma ad iste, gerekmeyen hiçbir bilgiyi toplama. Okulla çalışacaksan iNaturalist’in yaş sınırına da bak. Küçük yaştakiler için aynı ekibin hesap istemeyen <a href="https://www.inaturalist.org/pages/seek_app">Seek</a> uygulaması var.</p>
+      <h3>Onay sırası koy</h3>
+      <p>Herkesin yazabildiği bir yere er geç saçma bir şey yazılıyor. Bizde yeni gözlemler takımdan biri bakmadan görünmüyor. Açarken haftada kimin bakacağını da konuşun.</p>
+      <h3>Emeği geçeni yaz</h3>
+      <p>Her fotoğrafın bir sahibi ve bir lisansı var, adını fotoğrafın yanında göster. GBIF verisi kullanıyorsan kaynağını yaz. Harita altlıklarının da kendi koşulları var; OpenStreetMap yazısını köşeden silme. GADM sınır dosyaları ticari işlerde kullanılamıyor, onları indirip dağıtmak da yasak.</p>
+      <h3>Sunucuları yorma</h3>
+      <p>iNaturalist kâr amacı gütmeyen bir kurum, bağışlarla dönüyor. Saniyede bir istek, günde on bini geçmemek iyi bir sınır. Aynı şeyi tekrar tekrar sorma, gelen cevabı bir süre sakla.</p>
+    </section>
+
+    <section>
+      <h2>İlk gözlem yürüyüşü</h2>
+      <p>Harita tek başına kimseyi dışarı çıkarmıyor. Bir buluşma günü koymak lazım.</p>
+      <ul>
+        <li>Küçük başla. Okulun bahçesi ya da yakındaki bir park olur.</li>
+        <li>Sabah erken saatler kuşlar için iyi. Böcek arıyorsan güneşin ısıtmasını bekle.</li>
+        <li>Her canlıdan iki üç fotoğraf çekin. Bitkide yaprağı, çiçeği ve bütün halini ayrı ayrı.</li>
+        <li>Adını bilmediğinizi de ekleyin. Bilen biri gelip yazıyor.</li>
+        <li>Taşı kaldırdıysanız yerine koyun. Altında yaşayan var.</li>
+        <li>Dönünce haritayı birlikte açın. Kendi koyduğun noktayı görmek güzel oluyor.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Yola çıkmadan</h2>
+      <p>İşaretlediklerin bu tarayıcıda kalır, sonra dönüp devam edebilirsin.</p>
+      <ul id="todo">
+        <li><label><input type="checkbox"><span>Şehrimin iNaturalist numarasını buldum</span></label></li>
+        <li><label><input type="checkbox"><span>Üç yoldan birini seçtim</span></label></li>
+        <li><label><input type="checkbox"><span>Haritam kendi bilgisayarımda açılıyor</span></label></li>
+        <li><label><input type="checkbox"><span>Telefonda denedim</span></label></li>
+        <li><label><input type="checkbox"><span>Siteyi hiç görmemiş birine gösterdim, nerede takıldığına baktım</span></label></li>
+        <li><label><input type="checkbox"><span>Fotoğraf sahiplerinin adı görünüyor</span></label></li>
+        <li><label><input type="checkbox"><span>Gönderileri kimin onaylayacağı belli</span></label></li>
+        <li><label><input type="checkbox"><span>Anahtarlar ve şifreler GitHub’da değil</span></label></li>
+        <li><label><input type="checkbox"><span>İlk yürüyüşün tarihini koyduk</span></label></li>
+      </ul>
+    </section>
+  </main>
+</div>
+<footer class="end"><div><h2>Yaptıysan bize de göster</h2>
+    <p>Başka bir şehrin haritasını görmek bizi çok sevindirir. <a href="https://github.com/arasarkan/izmir-doga-haritasi/issues">GitHub’da bir başlık açıp</a> adresini bırak. Rehberde yanlış ya da eksik bir yer bulursan onu da oraya yaz.</p>
+    <p>Kodumuz ve bu rehber <a href="https://github.com/arasarkan/izmir-doga-haritasi/blob/main/LICENSE">MIT lisanslı</a>: kopyala, değiştir, kullan. Lisans yazısını dosyaların yanında bırakman yeterli. Gözlemler, fotoğraflar ve haritalar kendi sahiplerinindir.</p>
+    <p>FRC Takımı #9021, İzmir</p></div></footer>
+<script src="js/rehber.js"></script>
+</body>
+</html>

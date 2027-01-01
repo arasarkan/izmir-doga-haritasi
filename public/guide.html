@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a nature map of your own city · FRC 9021</title>
+<meta name="description" content="An open source guide to mapping the wildlife where you live, from FRC Team #9021, makers of the İzmir Nature Map.">
+<meta name="theme-color" content="#2c5a37">
+<link rel="alternate" hreflang="tr" href="rehber.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 26C6 13 14 5 27 5c0 13-8 21-21 21z' fill='%234f8a3c'/%3E%3Cpath d='M6 26L20 12' stroke='%23f5f1e6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..700,100&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/rehber.css">
+</head>
+<body>
+<a class="skip" href="#rehber">Skip to content</a>
+<div class="top"><a href="./">← İzmir Nature Map</a><a href="rehber.html" lang="tr" hreflang="tr">Türkçe</a></div>
+<header class="hero">
+  <div><h1>Make a nature map of your own city</h1>
+    <p>We’re a robotics team from İzmir, Türkiye. We built a map of the birds, weeds and bugs that live in our city. This page explains how to do the same for your city, your village or the yard behind your school.</p>
+    <p>All the code is open and yours to use. If you’ve never written any, there’s a way to do it without.</p></div>
+  <svg viewBox="0 0 460 340" aria-hidden="true">
+      <ellipse cx="232" cy="312" rx="180" ry="13" fill="#e2dac5"/>
+      <g stroke="#2c5a37" stroke-width="3" stroke-linejoin="round">
+        <path d="M52 134 L160 104 L160 272 L52 302 Z" fill="#dfe9cc"/>
+        <path d="M160 104 L290 136 L290 304 L160 272 Z" fill="#fbf9f3"/>
+        <path d="M290 136 L404 106 L404 274 L290 304 Z" fill="#dfe9cc"/>
+      </g>
+      <path d="M52 232 C84 214 112 236 160 218 C208 202 238 250 290 236 C330 224 362 246 404 222 L404 274 L290 304 L160 272 L52 302 Z" fill="#a9cdd3" opacity=".75"/>
+      <path d="M78 176 C104 158 128 182 160 166 C196 150 226 194 290 178 C328 168 352 184 384 164" fill="none" stroke="#a84c30" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"/>
+      <g fill="none" stroke="#5f8a3a" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M186 258 q7 -6 14 0 t14 0"/><path d="M318 268 q7 -6 14 0 t14 0"/><path d="M84 270 q7 -6 14 0 t14 0"/></g>
+      <g class="sprout"><path d="M112 168 C108 132 116 104 110 66" fill="none" stroke="#2c5a37" stroke-width="4" stroke-linecap="round"/>
+        <path d="M111 118 C84 114 70 94 70 76 C94 78 110 94 111 118 Z" fill="#8fb36d" stroke="#2c5a37" stroke-width="2.5"/>
+        <path d="M111 96 C132 90 144 72 142 52 C122 56 110 74 111 96 Z" fill="#b8cfa2" stroke="#2c5a37" stroke-width="2.5"/>
+        <path d="M110 68 C98 54 100 34 110 22 C121 34 122 54 110 68 Z" fill="#8fb36d" stroke="#2c5a37" stroke-width="2.5"/></g>
+      <g class="sprout b"><path d="M344 168 C346 146 340 128 344 100" fill="none" stroke="#2c5a37" stroke-width="4" stroke-linecap="round"/>
+        <g fill="#e3a52b" stroke="#a8741a" stroke-width="2"><ellipse cx="344" cy="74" rx="8" ry="14"/><ellipse cx="344" cy="110" rx="8" ry="14"/><ellipse cx="326" cy="92" rx="14" ry="8"/><ellipse cx="362" cy="92" rx="14" ry="8"/></g>
+        <circle cx="344" cy="92" r="10" fill="#7a5a2a"/>
+        <path d="M344 148 C358 144 368 134 368 122 C354 124 345 134 344 148 Z" fill="#8fb36d" stroke="#2c5a37" stroke-width="2.5"/></g>
+      <g class="sprout c"><path d="M232 176 L232 128 M246 178 L250 130" stroke="#c9667f" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M208 112 C214 92 246 88 268 106 C274 112 280 112 286 108 C282 126 256 138 232 132 C218 129 208 122 208 112 Z" fill="#eaa0b2" stroke="#a84c62" stroke-width="2.5"/>
+        <path d="M212 112 C192 100 218 78 204 60 C198 50 184 52 182 62" fill="none" stroke="#a84c62" stroke-width="10" stroke-linecap="round"/>
+        <path d="M212 112 C192 100 218 78 204 60 C198 50 184 52 182 62" fill="none" stroke="#eaa0b2" stroke-width="6" stroke-linecap="round"/>
+        <path d="M178 60 C172 64 172 74 178 80 L186 66 Z" fill="#22301f"/><circle cx="193" cy="55" r="2" fill="#22301f"/></g>
+    </svg>
+</header>
+<div class="page">
+  <div class="vine" aria-hidden="true"><svg viewBox="0 0 90 990" preserveAspectRatio="xMidYMin meet"><path class="stem" d="M45 4 Q76 53 45 102 Q14 151 45 200 Q76 249 45 298 Q14 347 45 396 Q76 445 45 494 Q14 543 45 592 Q76 641 45 690 Q14 739 45 788 Q76 837 45 886 Q14 935 45 984"/><path class="lf r" d="M60.5 55 C68.5 35 82.5 39 87.5 47 C82.5 63 72.5 63 60.5 55 Z"/><path class="lf l" d="M29.5 153 C19.5 133 1.5 137 -2.5 145 C3.5 161 17.5 161 29.5 153 Z"/><path class="lf r" d="M60.5 251 C68.5 231 82.5 235 87.5 243 C82.5 259 72.5 259 60.5 251 Z"/><path class="lf l" d="M29.5 349 C19.5 329 1.5 333 -2.5 341 C3.5 357 17.5 357 29.5 349 Z"/><path class="lf r" d="M60.5 447 C68.5 427 82.5 431 87.5 439 C82.5 455 72.5 455 60.5 447 Z"/><path class="lf l" d="M29.5 545 C19.5 525 1.5 529 -2.5 537 C3.5 553 17.5 553 29.5 545 Z"/><path class="lf r" d="M60.5 643 C68.5 623 82.5 627 87.5 635 C82.5 651 72.5 651 60.5 643 Z"/><path class="lf l" d="M29.5 741 C19.5 721 1.5 725 -2.5 733 C3.5 749 17.5 749 29.5 741 Z"/><path class="lf r" d="M60.5 839 C68.5 819 82.5 823 87.5 831 C82.5 847 72.5 847 60.5 839 Z"/><path class="lf l" d="M29.5 937 C19.5 917 1.5 921 -2.5 929 C3.5 945 17.5 945 29.5 937 Z"/></svg></div>
+  <main id="rehber">
+    <section>
+      <h2>Look up your city first</h2>
+      <p>You don’t have to collect everything yourself. People all over the world have been uploading photos of living things to <a href="https://www.inaturalist.org">iNaturalist</a> for years. There are probably records from your own neighbourhood.</p>
+      <form class="find" id="find">
+        <label for="q">Where is your map going to be?</label>
+        <div class="row"><input id="q" name="q" type="search" placeholder="Porto" autocomplete="off" required minlength="2"><button class="btn">Find</button></div>
+        <div id="found" aria-live="polite"></div>
+      </form>
+      <p>Write down the two numbers, you’ll need them below. “See it on the mini map” shows the latest records from your city right away. If the map is empty, don’t worry. You get to be the first.</p>
+    </section>
+
+    <section>
+      <h2>Three ways to do it</h2>
+      <h3>Without code</h3>
+      <p>Start a project on iNaturalist and set its place to your city. Whatever people upload there lands in your project, and the map, species list and leaderboard come with it. If you’re starting with a class or a group of neighbours, this is the one we’d pick. They may ask new accounts to add some observations first, so sign up early.</p>
+      <h3>A mini map in one file</h3>
+      <p>If you want a page of your own, we made a small starter file. Download it, double-click it, and it works. You only need to change four lines.</p>
+      <h3>A copy of our site</h3>
+      <p>District comparison, community sightings, quizzes, local news. If you want all of it, copy our code and adapt it. It’s more work, and you’ll want someone on the team who knows a bit of JavaScript.</p>
+    </section>
+
+    <section>
+      <h2>The mini map</h2>
+      <p><a class="btn" href="mini-harita.html" download="mini-map.html">Download the file</a></p>
+      <p>Open it in Notepad or whichever editor you like, and find this part (<code>SEHIR</code> means city):</p>
+      <pre><code>const SEHIR = {
+  ad: 'Porto',     // name
+  yer: 13204,      // your iNaturalist number
+  dil: 'en',       // language of species names
+  adet: 200,       // how many records, up to 200
+};</code></pre>
+      <p>Type your city’s name and the number you found above, save, and double-click the file. That’s it. The menu and messages are in Turkish; they’re plain text in the same file, so translate them while you’re there. Change the colours, swap the groups, put your school’s name on top. If you break it, download it again.</p>
+      <p>To let others see it, rename the file to <code>index.html</code>, put it in a folder, and drag the folder onto <a href="https://app.netlify.com/drop">Netlify Drop</a>. You’ll get a web address. Make an account if you want to keep it.</p>
+    </section>
+
+    <section>
+      <h2>Adapting our site</h2>
+      <p>You need <a href="https://nodejs.org">Node.js</a> (20 or newer) and <a href="https://git-scm.com">Git</a>. Then:</p>
+      <pre><code>git clone https://github.com/arasarkan/izmir-doga-haritasi.git
+cd izmir-doga-haritasi
+npm install
+node server.js</code></pre>
+      <p>Open <code>http://localhost:8080</code> in your browser. You’ll see İzmir. Let’s turn it into your city.</p>
+      <h3>Boundaries</h3>
+      <p>Edit the block at the top of <code>scripts/build-districts.js</code>. Leave off the <code>_1</code> at the end of the GBIF code.</p>
+      <pre><code>const CITY = {
+  name: 'Eskişehir',
+  inat: 12255,
+  gadm: 'TUR.32',
+  districts: [],
+};</code></pre>
+      <p>Then run <code>node scripts/build-districts.js</code>. With <code>districts</code> empty, the whole city counts as one piece, which is fine to start with. If you want districts too, look each one up in the box above and add the numbers to the list, separated by commas. The output file keeps the name <code>izmir.geojson</code>. Leave it, the code looks for that name.</p>
+      <h3>The other files</h3>
+      <table class="files"><tbody>
+        <tr><th scope="row"><code>public/js/core.js</code></th><td>Two lines at the top: the iNaturalist number and the GBIF code (with the <code>_1</code> here).</td></tr>
+        <tr><th scope="row"><code>public/js/map.js</code></th><td>Line three, where the map opens.</td></tr>
+        <tr><th scope="row"><code>public/js/guide.js</code></th><td>The <code>SPOTS</code> list: places worth a visit. This is the fun part, write it together.</td></tr>
+        <tr><th scope="row"><code>lib/agenda.js</code></th><td>News: feeds of your local papers, district names, the area watched for earthquakes, and the weather coordinates.</td></tr>
+        <tr><th scope="row"><code>lib/quizzes.js</code><br><code>public/js/quiz.js</code></th><td>Questions and houses. Flamingo and Olive are our local joke. Make your own.</td></tr>
+        <tr><th scope="row"><code>public/index.html</code><br><code>public/js/i18n.js</code></th><td>The words on the page. The dictionary is keyed by the Turkish text, so change both together or the English version disappears.</td></tr>
+      </tbody></table>
+      <p>When you’re done, search the whole folder for “zmir”. The first letter is sometimes İ and sometimes I, so leaving it out is safer. And swap our team number for your own name.</p>
+      <h3>Putting it online</h3>
+      <p>We use Netlify, and the free plan has been enough. From inside the folder:</p>
+      <pre><code>npm install -g netlify-cli
+netlify login
+netlify sites:create
+netlify env:set ADMIN_TOKEN "something-long-and-hard-to-guess"
+netlify deploy --prod --dir public</code></pre>
+      <p><code>ADMIN_TOKEN</code> is the key to the team panel, where you approve what people send in. Don’t share it, and don’t push it to GitHub.</p>
+    </section>
+
+    <section>
+      <h2>Where we got stuck</h2>
+      <p>If we’d known these at the start, we wouldn’t have built a few things twice.</p>
+      <div class="note"><h3>“It says 2 here. Two what?”</h3><p>Points that sit close together merge into a circle with a number on it. That seemed obvious to us. The first person who looked had no idea what the number meant. We added a tiny “= observations there” above the map.</p></div>
+      <div class="note r"><h3>Why is the map so late?</h3><p>iNaturalist doesn’t like more than about one request a second, so we put ours in a queue. It turned out the species cards had got to the front and the map was waiting behind them. Asking for the map first fixed it.</p></div>
+      <div class="note"><h3>Half a map on a phone</h3><p>On phones we had the map on top and the menu below. Both were tiny and both were annoying. Now there’s a bar at the bottom and each screen does one job. Try your site on a phone from day one.</p></div>
+      <div class="note r"><h3>Everyone named Deniz</h3><p>To pick out nature news we searched for “deniz”, which is Turkish for sea. It’s also a first name, so we got politicians. If you write a word filter, test it on real headlines first.</p></div>
+    </section>
+
+    <section>
+      <h2>Before you invite people</h2>
+      <h3>Don’t give away nests</h3>
+      <p>Showing everyone the exact spot of a rare bird’s nest or an orchid can do real harm. iNaturalist blurs the location of sensitive species by itself. For records you collect, that job is yours.</p>
+      <h3>Think about children and homes</h3>
+      <p>Keep faces out of photos. A picture of a hedgehog in a garden is also someone’s home address. Ask for a nickname instead of a real name, and don’t collect anything you don’t need. If you’re working with a school, check iNaturalist’s age limit. For younger kids, the same people make <a href="https://www.inaturalist.org/pages/seek_app">Seek</a>, which needs no account.</p>
+      <h3>Check posts before they appear</h3>
+      <p>Any place where anyone can write will sooner or later get nonsense. On our site, new sightings stay hidden until someone on the team has looked. Decide who looks each week before you open.</p>
+      <h3>Credit people</h3>
+      <p>Every photo has an owner and a licence. Show the name next to the photo. If you use GBIF data, cite it. Base maps have terms of their own, so leave the OpenStreetMap line in the corner. GADM boundary files can’t be used commercially or passed on.</p>
+      <h3>Go easy on the servers</h3>
+      <p>iNaturalist is a nonprofit that runs on donations. One request a second and under ten thousand a day is a good limit. Don’t ask for the same thing over and over; keep the answer for a while.</p>
+    </section>
+
+    <section>
+      <h2>Your first walk</h2>
+      <p>A map won’t get anyone outdoors by itself. Pick a day and meet up.</p>
+      <ul>
+        <li>Start small. The school yard or the nearest park will do.</li>
+        <li>Early morning is good for birds. For insects, wait until the sun has warmed things up.</li>
+        <li>Take two or three photos of each thing. For plants, get the leaf, the flower and the whole plant.</li>
+        <li>Add the ones you can’t name too. Someone who knows will come along.</li>
+        <li>If you lift a stone, put it back. Something lives under it.</li>
+        <li>Open the map together afterwards. It’s nice to see the dot you put there.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Before you go</h2>
+      <p>Your ticks stay in this browser, so you can come back and carry on.</p>
+      <ul id="todo">
+        <li><label><input type="checkbox"><span>I found my city’s iNaturalist number</span></label></li>
+        <li><label><input type="checkbox"><span>I picked one of the three ways</span></label></li>
+        <li><label><input type="checkbox"><span>The map opens on my own computer</span></label></li>
+        <li><label><input type="checkbox"><span>I tried it on a phone</span></label></li>
+        <li><label><input type="checkbox"><span>I showed it to someone new and watched where they got stuck</span></label></li>
+        <li><label><input type="checkbox"><span>Photo owners’ names are visible</span></label></li>
+        <li><label><input type="checkbox"><span>We know who approves posts</span></label></li>
+        <li><label><input type="checkbox"><span>No keys or passwords on GitHub</span></label></li>
+        <li><label><input type="checkbox"><span>We set a date for the first walk</span></label></li>
+      </ul>
+    </section>
+  </main>
+</div>
+<footer class="end"><div><h2>Made one? Show us</h2>
+    <p>Seeing another city’s map would make our day. <a href="https://github.com/arasarkan/izmir-doga-haritasi/issues">Open an issue on GitHub</a> and leave the address. If something in this guide is wrong or missing, tell us there too.</p>
+    <p>Our code and this guide are <a href="https://github.com/arasarkan/izmir-doga-haritasi/blob/main/LICENSE">MIT licensed</a>: copy, change and use them. Just keep the licence text with the files. Observations, photos and maps belong to their owners.</p>
+    <p>FRC Team #9021, İzmir</p></div></footer>
+<script src="js/rehber.js"></script>
+</body>
+</html>

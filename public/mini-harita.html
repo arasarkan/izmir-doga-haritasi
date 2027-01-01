@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!--
+  Mini doğa haritası: tek dosya, kurulum yok. Çift tıkla, tarayıcıda açılsın.
+  Kendi şehrin için aşağıdaki SEHIR satırlarını değiştir.
+  Small nature map in a single file. Change the SEHIR lines below for your own city.
+  FRC Takımı #9021 · https://github.com/arasarkan/izmir-doga-haritasi
+-->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini doğa haritası</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  html, body { margin: 0; height: 100%; font: 15px/1.4 system-ui, sans-serif; }
+  #harita { height: 100%; }
+  #ust { position: absolute; z-index: 1000; top: 10px; left: 56px; right: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; pointer-events: none; }
+  #ust > * { pointer-events: auto; background: #fbf9f3; border: 1px solid #ddd5bf; border-radius: 20px; padding: 8px 14px; margin: 0; font: inherit; color: #22301f; }
+  #ust h1 { font-weight: 700; }
+  .leaflet-popup-content img { display: block; width: 220px; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 6px; }
+  small { color: #66705f; }
+</style>
+</head>
+<body>
+<div id="ust">
+  <h1 id="baslik"></h1>
+  <select id="grup" aria-label="Canlı grubu">
+    <option value="">Bütün canlılar</option>
+    <option value="Aves">Kuşlar</option>
+    <option value="Plantae">Bitkiler</option>
+    <option value="Insecta">Böcekler</option>
+    <option value="Mammalia">Memeliler</option>
+    <option value="Reptilia">Sürüngenler</option>
+    <option value="Fungi">Mantarlar</option>
+  </select>
+  <span id="durum" role="status">Yükleniyor…</span>
+</div>
+<div id="harita"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// --- Burayı değiştir ---
+const SEHIR = {
+  ad: 'İzmir',
+  yer: 12262,      // iNaturalist yer numarası
+  dil: 'tr',       // tür adlarının dili
+  adet: 200,       // en fazla 200
+};
+// -----------------------
+
+// Rehberdeki arama kutusu adresten şehir gönderebiliyor: mini-harita.html?yer=12255&ad=Eskişehir
+const adres = new URLSearchParams(location.search);
+if (Number(adres.get('yer'))) { SEHIR.yer = Number(adres.get('yer')); SEHIR.ad = adres.get('ad') || 'Şehrim'; }
+
+const INAT = 'https://api.inaturalist.org/v1';
+const RENK = { Aves: '#4a7fb5', Plantae: '#4f8a3c', Insecta: '#d0892b', Mammalia: '#9a6a45', Reptilia: '#8a9a2e', Fungi: '#b5583a' };
+const $ = id => document.getElementById(id);
+// Başkasının yazdığı metni sayfaya koymadan önce zararsız hale getir.
+const temiz = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+
+document.title = $('baslik').textContent = SEHIR.ad + ' doğa haritası';
+const harita = L.map('harita').setView([39, 35], 6);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Altlık: Esri, HERE, Garmin, © OpenStreetMap katkıcıları · Gözlemler: iNaturalist' }).addTo(harita);
+const noktalar = L.layerGroup().addTo(harita);
+
+async function al(yol) {
+  const r = await fetch(INAT + yol);
+  if (!r.ok) throw new Error(r.status);
+  return (await r.json()).results;
+}
+
+async function sinirCiz() {
+  const [yer] = await al('/places/' + SEHIR.yer);
+  const sinir = L.geoJSON(yer.geometry_geojson, { interactive: false, style: { color: '#2c5a37', weight: 2, dashArray: '5 5', fillOpacity: .04 } }).addTo(harita);
+  harita.fitBounds(sinir.getBounds());
+}
+
+async function gozlemleriGetir() {
+  $('durum').textContent = 'Yükleniyor…';
+  const s = new URLSearchParams({ place_id: SEHIR.yer, per_page: SEHIR.adet, locale: SEHIR.dil, quality_grade: 'research', photo_licensed: true, order_by: 'observed_on' });
+  if ($('grup').value) s.set('iconic_taxa', $('grup').value);
+  const liste = await al('/observations?' + s);
+  noktalar.clearLayers();
+  for (const g of liste) {
+    if (!g.location) continue;
+    const foto = g.photos.find(f => f.license_code);
+    L.circleMarker(g.location.split(','), { radius: 7, color: '#fff', weight: 1.5, fillOpacity: .9, fillColor: RENK[g.taxon.iconic_taxon_name] || '#777' })
+      .bindPopup(`${foto ? `<img src="${temiz(foto.url.replace('square', 'medium'))}" alt="">` : ''}
+        <b>${temiz(g.taxon.preferred_common_name || g.taxon.name)}</b><br><i>${temiz(g.taxon.name)}</i><br>
+        ${temiz(g.observed_on)} · <a href="https://www.inaturalist.org/observations/${g.id}" target="_blank" rel="noopener">iNaturalist'te aç</a>
+        ${foto ? `<br><small>${temiz(foto.attribution)}</small>` : ''}`)
+      .addTo(noktalar);
+  }
+  $('durum').textContent = liste.length ? liste.length + ' gözlem' : 'Kayıt yok';
+}
+
+const hata = e => { console.error(e); $('durum').textContent = 'Veri alınamadı, sayfayı yenile.'; };
+$('grup').onchange = () => gozlemleriGetir().catch(hata);
+sinirCiz().then(gozlemleriGetir).catch(hata);
+</script>
+</body>
+</html>

@@ -91,6 +91,7 @@ const EN = {
   'fine-community': 'Community observations aren’t verified by experts and are shown separately from open data. To share yours with scientists too, also upload it to <a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a>. Please don’t include personal details such as phone numbers or email.',
   'Birlikte büyüyen harita': 'A map that grows together',
   'Topluluğun katkıları ve takımın etkinlikleri. Sayılar canlı olarak hesaplanır.': 'Community contributions and our team’s events. Numbers update live.',
+  'own-map': '<a href="guide.html"><b>Make a map of your own city</b><span>Our code is open. We wrote down how to do it, start to finish.</span></a>',
   'team-card': '<b>Who made this?</b> İzmir Nature Map is the FIRST® BIOCORE 2026-27 Impact project of <b>FRC Team #9021</b>. We built it so anyone in İzmir can get to know the wildlife around them and add to the record.',
   'Aylara göre topluluk gözlemleri': 'Community observations by month',
   'Son 12 ayın topluluk gözlemi grafiği': 'Chart of community observations over the last 12 months',

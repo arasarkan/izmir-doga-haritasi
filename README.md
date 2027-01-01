@@ -11,6 +11,8 @@
 
 Site Türkçe ve İngilizce.
 
+**Kendi şehrin için yapmak ister misin?** Adım adım anlattık: [rehber](https://izmir-doga-haritasi.netlify.app/rehber.html) · [guide in English](https://izmir-doga-haritasi.netlify.app/guide.html)
+
 ## Yerelde çalıştırma
 
 ```powershell
@@ -43,6 +45,8 @@ Netlify'da `ADMIN_TOKEN` ortam değişkenini tanımlamayı unutmayın.
 | Yol | |
 |---|---|
 | `public/` | Site: `index.html`, `css/`, `js/`, ilçe sınırları (`data/`) |
+| `public/rehber.html`, `public/guide.html` | Kendi şehrinin haritasını yapma rehberi |
+| `public/mini-harita.html` | Rehberdeki tek dosyalık başlangıç haritası |
 | `lib/app.js` | API: topluluk gözlemleri, etkinlikler, spam koruması |
 | `lib/agenda.js` | Gündem: haber süzgeci, deprem, hava ve deniz verisi |
 | `lib/game.js`, `lib/quizzes.js` | Quiz, profiller, lider tablosu ve sorular |
@@ -50,7 +54,7 @@ Netlify'da `ADMIN_TOKEN` ortam değişkenini tanımlamayı unutmayın.
 | `netlify/functions/api.mjs` | Netlify fonksiyonu |
 | `netlify/functions/agenda-cron.mjs` | Gündemi saatte bir tazeler |
 | `server.js` | Yerel geliştirme sunucusu |
-| `scripts/build-districts.js` | İlçe sınırlarını iNaturalist'ten yeniden üretir |
+| `scripts/build-districts.js` | İlçe sınırlarını iNaturalist'ten yeniden üretir; başka şehirler için baştaki `CITY` değiştirilir |
 
 ## Quiz ve haneler
 
@@ -92,3 +96,7 @@ CAPTCHA yok, kontroller sunucuda:
 - **İlçe sınırları:** iNaturalist'in 28 ilçeli bölünmesine göre çizilir. Bayraklı Karşıyaka'ya, Karabağlar Konak'a dahil sayılır.
 - **Doğa noktaları:** `public/js/guide.js` dosyasındaki `SPOTS` listesinde.
 - **Fotoğraflar:** Açık veri fotoğrafları sahiplerinin lisansıyla gösterilir.
+
+## Lisans
+
+Kod ve rehber [MIT lisanslı](LICENSE). Gözlemler, fotoğraflar, harita altlıkları ve ilçe sınırları kendi kaynaklarının koşullarına tabidir.
